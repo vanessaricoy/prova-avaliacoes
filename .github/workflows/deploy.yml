@@ -39,6 +39,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: ci
     runs-on: ubuntu-latest
+    environment: aws
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -57,3 +58,7 @@ jobs:
           trap 'rm -f ~/.ssh/avaliacoes' EXIT
           ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 \
             -i ~/.ssh/avaliacoes "$EC2_USER@$EC2_HOST" "deploy $GITHUB_SHA" < avaliacoes-1.0.0.jar
+      - name: Conferir a rota pública
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+        run: curl -fsS --max-time 15 "http://$EC2_HOST/avaliacoes" -o /dev/null

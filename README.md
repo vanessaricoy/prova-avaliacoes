@@ -37,4 +37,4 @@ O Maven executa os testes de unidade de `AvaliacaoServiceTest` e os testes de in
 
 Em pushes para `main`, o GitHub Actions roda os testes, salva o relatório e envia o JAR pra EC2. A EC2 usa Docker Compose com PostgreSQL, e o Caddy encaminha `/avaliacoes` para a porta local 8084.
 
-Na EC2, a pasta `/opt/prova-avaliacoes` precisa ter `compose.yml`, `scripts/deploy.sh` e um `.env` criado a partir de `.env.example`. A chave do CI usa o script de deploy como comando restrito. No GitHub, o workflow usa os secrets `EC2_HOST`, `EC2_USER`, `EC2_SSH_KEY` e `EC2_KNOWN_HOSTS`.
+Na EC2, a pasta `/opt/prova-avaliacoes` precisa ter `compose.yml`, `scripts/deploy.sh` e um `.env` criado a partir de `.env.example`. A chave do CI usa o script de deploy como comando restrito. No ambiente `aws` do GitHub, o workflow usa os secrets `EC2_HOST`, `EC2_USER`, `EC2_SSH_KEY` e `EC2_KNOWN_HOSTS`.
